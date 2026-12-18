@@ -76,7 +76,7 @@
       <ul>
         <li><strong>How do I save a replay without leaving my game?</strong><br>Swipe down Control Center → tap and hold empty space → tap <em>Add a Control</em> → search <strong>Pigeon</strong> and add <strong>Save Replay</strong>. You can also assign the Save Replay Shortcut to the Action Button or Back Tap.</li>
         <li><strong>Can I save replays without granting Photos access?</strong><br>Yes. In Pigeon, open <em>Settings → Export &amp; Privacy</em>, enable <strong>Save to Files</strong>, and disable <strong>Save to Photos</strong>. Exported clips are saved to <em>Files → On My iPhone/iPad → Pigeon → LiteReplay</em>.</li>
-        <li><strong>Why did my mixed portrait + landscape clip save in multiple parts during heavy gaming?</strong><br>To protect game frame rate when your device reaches serious or critical thermal states while capture is still running, Pigeon skips heavy re-encoding and saves all lossless segments intact. When the device is cool or after stopping capture, mixed-orientation clips are merged into a single MP4.</li>
+        <li><strong>How are clips with mixed portrait and landscape orientations saved?</strong><br>Pigeon prioritizes merging clips into a single MP4 file, using the predominant recording orientation for the output canvas. When thermal protection is enabled, Pigeon may reduce the composition frame rate at higher device temperatures to minimize the impact on gameplay. If merging fails, Pigeon will attempt to preserve the original video segments.</li>
         <li><strong>Why is the separate microphone track off by default?</strong><br>Leaving the microphone off keeps Bluetooth headphones in high-quality stereo A2DP mode. When enabled, Pigeon defaults to preserving Bluetooth A2DP while recording commentary from the built-in front microphone, and automatically yields when a game activates HFP voice chat.</li>
         <li><strong>How do I clear cached clips or discard a failed retry?</strong><br>Tap <em>Clear Replay Buffer</em> at the bottom of Settings to clear the rolling buffer. If a failed export is staged for retry, use the separate <em>Retry Publish</em> or <em>Discard</em> buttons on the Home tab.</li>
       </ul>
@@ -87,7 +87,7 @@
       <ul>
         <li><strong>如何不切出全屏游戏直接保存回放？</strong><br>下拉打开控制中心 → 长按空白处 → 点击「添加控制」→ 搜索 <strong>Pigeon</strong> 并添加「<strong>Pigeon 保存重放</strong>」。也可在系统「快捷指令」App 中将「保存即时重放」绑定到操作按钮或轻点背面。</li>
         <li><strong>不想给相册权限可以使用吗？</strong><br>可以。前往「设置 → 导出与隐私」，先开启「保存到文件」，再关闭「保存到相册」即可。导出文件保存在「文件 → 我的 iPhone/iPad → Pigeon → LiteReplay」中。</li>
-        <li><strong>为什么高热游戏期间保存混合横竖屏视频时会按多段无损保存？</strong><br>为优先保护前台游戏帧率，当设备处于较热/过热且后台仍在录制时，Pigeon 会自动跳过高耗能的重编码合并，直接完整无损分段保存（不丢画质、不丢音轨）；温度正常或停止录制后再保存则自动合并为单个 MP4。</li>
+        <li><strong>横竖屏混合录制时，录像会如何保存？</strong><br>Pigeon 会优先将不同方向的录像合并为单个 MP4 文件，并根据录制时长占比最高的方向确定画布。开启温控保护后，设备温度较高时会适当降低合成帧率，以减少对前台游戏的影响。如果合并失败，将尽可能保留原始分段录像。</li>
         <li><strong>为什么独立麦克风默认关闭？</strong><br>默认关闭可保证蓝牙耳机始终维持高音质 A2DP 立体声游戏音频。开启后默认采用「保 A2DP + 机身前置麦」方案，并开启 140 Hz 防摩擦过滤与后台遇游戏开麦（HFP）自动礼让。</li>
         <li><strong>如何清理滚动缓存或放弃未完成的原片？</strong><br>前往「设置」最底部点击「清空当前即时重放缓存」可清除当前滚动缓冲；若首页显示「保留的原片待重试发布」，可通过独立的「重试发布」或「放弃」按钮处理。</li>
       </ul>
