@@ -71,13 +71,13 @@
         <li><strong>Screen &amp; System Audio Capture (ScreenCaptureKit):</strong> Starts only after you explicitly confirm capture in the iOS system picker. All video encoding (VideoToolbox) and audio encoding (AAC) run locally on your device. Please avoid leaving capture active while viewing passwords or sensitive content.</li>
         <li><strong>Microphone (Optional, Off by Default):</strong> Accessed only if you manually enable the separate microphone track and grant iOS Microphone permission. Turning the switch off immediately stops microphone capture.</li>
         <li><strong>Photos (Add-Only):</strong> Requested only to add exported MP4 replay clips to your Photos library when Photos is enabled as a save target. Pigeon never reads or scans your Photos library. You may instead save exclusively to the Files app.</li>
-        <li><strong>Local Notifications (Optional):</strong> Used solely for silent local status notifications after background saves. No remote push notifications are used.</li>
+        <li><strong>Local Notifications (Optional):</strong> Used solely for silent local status notifications after background saves or recording interruptions. No remote push notifications are used.</li>
         <li>You may revoke Microphone, Photos, or Notification permissions at any time in <em>iOS Settings → Privacy &amp; Security</em>.</li>
       </ul>
 
       <h2>3. Local Storage, Retention &amp; Deletion</h2>
       <ul>
-        <li><strong>Rolling Buffer (<code>tmp</code>):</strong> Compressed replay segments rotate locally in memory and/or the app's temporary directory according to your configured duration and budget. Tapping <em>Clear Replay Buffer</em> or starting a new capture session clears previous segments immediately. Orphan temporary files from an unexpected termination are cleaned automatically on the next launch.</li>
+        <li><strong>Rolling Buffer (<code>tmp</code>):</strong> Compressed replay segments rotate locally in memory and/or the app's temporary directory according to your configured duration and budget. After stopping, unsaved replay footage may remain buffered and starting capture again will continue into it; to start fresh, tap <em>Clear Replay Buffer</em> first. Completed saves clear saved segments automatically, and orphan temporary files from an unexpected termination are cleaned automatically on the next launch.</li>
         <li><strong>Pending Retry Staging (<code>Application Support</code>):</strong> If an export is interrupted or fails to publish (for example, due to missing Photos permission or background expiration), the already-muxed MP4 is temporarily preserved in the app's local Application Support retry folder (marked excluded from device backup) so you can retry without re-recording. Home provides separate <em>Retry Publish</em> and <em>Discard</em> controls; unfinished staging records older than 24 hours are removed automatically during runtime cleanup checks. Clearing the rolling buffer and discarding a pending retry are separate actions.</li>
         <li><strong>Exported Videos:</strong> Saved MP4 files are written only to your chosen destination: Photos and/or <em>Files → On My iPhone/iPad → Pigeon → LiteReplay</em>. You can delete them at any time. Whether exported files sync via iCloud Photos, are included in device backups, or are shared by you depends solely on your iOS system settings and actions.</li>
       </ul>
@@ -107,13 +107,13 @@
         <li><strong>屏幕与系统音频捕捉（ScreenCaptureKit）：</strong>仅在你通过 iOS 系统选择器明确授权后才开始捕捉，所有视频硬件编码（VideoToolbox）与音频编码（AAC）均在你的设备本地完成。请避免在输入密码或展示敏感隐私信息时开启捕捉。</li>
         <li><strong>独立麦克风音轨（可选，默认关闭）：</strong>仅当你手动开启该开关并授予麦克风权限后才采集；随时关闭开关即可立即停止麦克风采集。</li>
         <li><strong>相册权限（仅添加）：</strong>仅用于在你主动保存且启用「相册」目标时，将封装好的 MP4 写入系统相册。Pigeon 不会读取或扫描你的既有相册内容；你也可以在设置中仅保存到「文件」App，完全不使用相册权限。</li>
-        <li><strong>本地通知（可选）：</strong>仅用于在后台保存完成后弹出静音本地状态提示，不使用远程推送服务。</li>
+        <li><strong>本地通知（可选）：</strong>仅用于在后台保存完成或录制被系统中断时弹出静音本地状态提示，不使用远程推送服务。</li>
         <li>你随时可以在 iOS「设置 → 隐私与安全性」中撤回麦克风、照片或通知权限。</li>
       </ul>
 
       <h2>3. 本地存储位置、保留期限与删除方式</h2>
       <ul>
-        <li><strong>临时滚动缓冲（<code>tmp</code> 目录）：</strong>压缩后的重放分片仅在本机内存和/或应用临时目录按你设定的时长与预算循环滚动。点击「清空当前即时重放缓存」或开启新会话时会立即清理旧数据；异常退出产生的残留临时文件会在下次启动时自动清理。</li>
+        <li><strong>临时滚动缓冲（<code>tmp</code> 目录）：</strong>压缩后的重放分片仅在本机内存和/或应用临时目录按你设定的时长与预算循环滚动。停止后，未保存的回放仍可能保留，再次录制会接续这些内容；如需从空白开始，请先点击「清空当前即时重放缓存」。完整保存后会自动清理已保存片段，异常退出产生的残留临时文件会在下次启动时自动清理。</li>
         <li><strong>导出失败原片暂存（<code>Application Support</code> 目录）：</strong>若某次保存因权限被拒、空间不足或后台时间耗尽而未完成发布，已封装完成的原片 MP4 会暂存在应用本地的 Application Support 重试目录（已尝试排除系统备份），并在首页提供独立的「重试发布」与「放弃」按钮；超过 24 小时的未完成记录会在应用运行时检查并自动清理。「清空滚动缓存」与「放弃待重试原片」是两项独立操作。</li>
         <li><strong>已导出视频文件：</strong>主动保存的 MP4 仅写入你选择的系统相册和/或「文件 → 我的 iPhone/iPad → Pigeon → LiteReplay」，你可随时查看或删除。导出后的视频是否随 iCloud 照片同步、纳入设备备份或被你分享，取决于你的 iOS 系统设置与主动操作，与开发者无关。</li>
       </ul>
